@@ -1,0 +1,10 @@
+.gradle/
+.kotlin/
+build/
+app/build/
+local.properties
+dist-windows/
+windows/bin/
+windows/obj/
+*.json
+_GITHUB_ESTADO.md

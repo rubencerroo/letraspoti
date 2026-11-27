@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LetraSpoti</title>
+<style>
+  html,body{margin:0;height:100%;background:#121212;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+  #head{position:fixed;top:0;left:0;right:0;padding:3vh 5vw 2vh;text-align:center;background:linear-gradient(#121212 70%,transparent);z-index:2}
+  #title{font-size:4.2vh;font-weight:800}
+  #artist{font-size:2.8vh;opacity:.7;margin-top:.5vh}
+  #status{font-size:3vh;opacity:.5;margin-top:2vh}
+  #wrap{position:absolute;inset:0;overflow:hidden}
+  #lines{position:absolute;left:50%;width:min(80vw,1400px);transform:translateX(-50%);transition:top .45s ease;text-align:center}
+  .l{font-size:6vh;font-weight:800;line-height:1.25;padding:1.4vh 0;color:rgba(255,255,255,.3);transition:color .3s,transform .3s}
+  .l.on{color:#fff;transform:scale(1.04)}
+  #plain{white-space:pre-line;font-size:3.6vh;font-weight:700;line-height:1.5;color:#fff;text-align:center;padding:20vh 0 10vh}
+</style>
+</head>
+<body>
+<div id="head"><div id="title">LetraSpoti</div><div id="artist"></div><div id="status">Conectando…</div></div>
+<video id="keep" muted loop playsinline autoplay style="position:fixed;right:0;bottom:0;width:2px;height:2px;opacity:.01" src="data:video/mp4;base64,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"></video>
+<div id="wrap"><div id="lines"></div></div>
+<script>
+var key=null,lines=[],cur=-2,base=0,baseAt=0,playing=false,box=document.getElementById('lines');
+function $(i){return document.getElementById(i)}
+function pos(){return playing?base+(Date.now()-baseAt):base}
+function render(s){
+  $('title').textContent=s.title||'Nada sonando';
+  $('artist').textContent=s.artist||'';
+  $('status').textContent=s.status||'';
+  $('status').style.display=s.status?'block':'none';
+  lines=s.lines||[];cur=-2;box.innerHTML='';box.style.top='0px';
+  if(s.plain){var p=document.createElement('div');p.id='plain';p.textContent=s.plain;box.appendChild(p);return}
+  lines.forEach(function(l){var d=document.createElement('div');d.className='l';d.textContent=l.x||'♪';box.appendChild(d)});
+  tick();
+}
+function tick(){
+  if(!lines.length)return;
+  var p=pos(),i=-1;
+  for(var k=0;k<lines.length&&lines[k].t<=p;k++)i=k;
+  if(i===cur)return;
+  var kids=box.children;
+  if(kids[cur])kids[cur].className='l';
+  cur=i;
+  var el=kids[Math.max(i,0)];
+  if(i>=0)el.className='l on';
+  box.style.top=(window.innerHeight*0.45-el.offsetTop-el.offsetHeight/2)+'px';
+}
+function poll(){
+  var x=new XMLHttpRequest();
+  x.open('GET','/state?'+Date.now());
+  x.timeout=3000;
+  x.onload=function(){
+    try{var s=JSON.parse(x.responseText)}catch(e){return}
+    var est=pos();
+    playing=s.playing;
+    if(Math.abs(est-s.position)>700||!playing){base=s.position;baseAt=Date.now()}
+    if(s.key!==key){key=s.key;render(s)}
+  };
+  x.onerror=x.ontimeout=function(){$('status').style.display='block';$('status').textContent='Sin conexión con LetraSpoti'};
+  x.send();
+}
+// Mantiene la tele despierta: vídeo silencioso en bucle + Wake Lock si existe.
+function awake(){
+  var v=$('keep');if(v&&v.paused)v.play().catch(function(){});
+  if(navigator.wakeLock&&!window._lock)navigator.wakeLock.request('screen').then(function(l){window._lock=l;l.addEventListener('release',function(){window._lock=null})}).catch(function(){});
+}
+setInterval(awake,15000);awake();document.addEventListener('visibilitychange',awake);
+setInterval(poll,1000);setInterval(tick,100);poll();
+</script>
+</body>
+</html>
